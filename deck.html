@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Railway Account Plan</title>
+<style>
+@page{size:1280px 720px;margin:0}
+:root{--plane:#F7F7F5;--surface:#fff;--ink:#0B0B0B;--ink2:#52514E;--muted:#898781;--ring:rgba(11,11,11,.10);--grid:#E7E6E0;
+--s1:#635BFF;--s1d:#4B44D6;--s1soft:#EFEEFF;
+--good:#1F7A4D;--goodbg:#E6F3EC;--watch:#8A5A00;--watchbg:#FDF3E0;--risk:#A33A1F;--riskbg:#FBEAE5;--offbg:#F0EFEC;
+--dg:#2E9E6A;--da:#D99A2B;--dr:#D1493A;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--sans);color:var(--ink);background:var(--plane)}
+a{color:inherit}
+.s{width:1280px;height:720px;position:relative;overflow:hidden;page-break-after:always;background:var(--plane)}
+.s:last-child{page-break-after:auto}
+/* header band */
+.band{position:absolute;left:32px;right:32px;top:26px;height:128px;border-radius:18px;padding:22px 32px;color:#fff;
+ background:linear-gradient(118deg,#3F38C9 0%,#635BFF 55%,#8B6CFF 100%);box-shadow:0 12px 30px rgba(40,36,120,.20)}
+.band .top{display:flex;justify-content:space-between;align-items:center}
+.lock{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.lock img{width:30px;height:30px;border-radius:8px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.lock .x{opacity:.6;font-weight:400}
+.lock .st{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.pg{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px}
+.eb{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#DCD9FF;margin-top:14px}
+.band h1{font-size:31px;line-height:1.15;font-weight:750;letter-spacing:-.02em;margin-top:4px}
+/* cards */
+.card{position:absolute;background:var(--surface);border:1px solid var(--ring);border-radius:16px;padding:20px 22px;box-shadow:0 1px 3px rgba(11,11,11,.04)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--s1)}
+.sec{position:absolute;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pill{font-style:normal;display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.good{background:var(--goodbg);color:var(--good)}.pill.watch{background:var(--watchbg);color:var(--watch)}
+.pill.risk{background:var(--riskbg);color:var(--risk)}.pill.off{background:var(--offbg);color:var(--muted)}.pill.live{background:var(--s1soft);color:var(--s1d)}
+.d{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.ft{position:absolute;left:34px;right:34px;bottom:16px;font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:24px}
+.ft a{color:var(--muted)}
+/* s1 */
+.who h3{font-size:16px;font-weight:700;margin:6px 0 5px;letter-spacing:-.01em}
+.who p{font-size:13.5px;line-height:1.48;color:var(--ink2)}
+.today{display:flex;gap:18px;align-items:center;margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.today span{display:flex;align-items:center;gap:8px}.today b{color:var(--ink)}
+.scoreh{display:flex;align-items:center;gap:16px}
+.num{font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:1}.num small{font-size:17px;color:var(--muted);font-weight:500;letter-spacing:0}
+.scoreh .t{font-size:13px;color:var(--ink2);line-height:1.4}
+.verd{margin:12px 0 6px;font-size:15px;font-weight:650;line-height:1.35}
+.sr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--grid);font-size:13.5px}
+.sr .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.sr .lead{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--s1);background:var(--s1soft);padding:2px 7px;border-radius:99px}
+.link{margin-top:10px;font-size:12.5px;color:var(--ink2)}.link a{color:var(--s1);font-weight:700;text-decoration:none}
+/* s2 */
+.tier .amt{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.tier .f{font-size:13px;color:var(--ink2);margin-top:2px}
+.goal h3{font-size:16px;font-weight:700;margin:6px 0 5px}
+.goal p{font-size:13.5px;line-height:1.46;color:var(--ink2)}
+.prow{display:grid;grid-template-columns:150px 1fr 200px;gap:20px;align-items:center;padding:11px 14px;border-top:1px solid var(--grid)}
+.prow b{font-size:16px;font-weight:750}.prow span{font-size:13.5px;color:var(--ink2);line-height:1.4}
+.prow.th{border-top:0;padding-top:0;padding-bottom:6px}
+.prow.th div{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.prow.hero{border:2px solid var(--s1);border-radius:12px;background:linear-gradient(90deg,var(--s1soft),#fff 75%);margin-top:6px}
+.note{font-size:12.5px;color:var(--ink2);margin-top:10px;display:flex;gap:10px;align-items:center}
+/* s3 */
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--s1soft);color:var(--s1d);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step .w{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--s1);margin-top:12px}
+.step h3{font-size:16.5px;font-weight:750;margin:3px 0 6px}
+.step p{font-size:13px;line-height:1.46;color:var(--ink2)}
+.step.gate{border:2px solid var(--s1);background:linear-gradient(180deg,var(--s1soft),#fff 70%)}
+.step.gate .n{background:var(--s1);color:#fff}
+.kpi h3{font-size:19px;font-weight:750;letter-spacing:-.01em;margin:6px 0 8px;line-height:1.25}
+.kpi p{font-size:13.5px;line-height:1.5;color:var(--ink2)}.kpi p b{color:var(--ink)}
+.per b{display:block;font-size:14.5px;font-weight:700;margin-top:5px}
+.per p{font-size:13px;color:var(--ink2);line-height:1.4;margin-top:2px}
+</style></head><body>
+
+<!-- 1 -->
+<div class="s">
+ <div class="band">
+  <div class="top"><div class="lock"><img src="assets/apple-touch-icon.png">Railway <span class="x">&times;</span> <span class="st">stripe</span></div><div class="pg">Account plan &middot; 1 / 3</div></div>
+  <div class="eb">01 &middot; Account health</div>
+  <h1>Usage is growing. Billing needs a closer look.</h1>
+ </div>
+
+ <div class="sec" style="left:34px;top:176px">The customer &middot; <a href="https://railway.com">railway.com</a></div>
+ <div class="card who" style="left:32px;top:198px;width:296px;height:168px"><div class="lbl">What they do</div><h3>All-in-one cloud for developers and their AI agents</h3><p>Connect a repo and Railway runs the services, databases and workers in one place.</p></div>
+ <div class="card who" style="left:342px;top:198px;width:296px;height:168px"><div class="lbl">Who uses it</div><h3>Millions of developers</h3><p>By Railway's count, from solo builders to enterprise teams.</p></div>
+ <div class="card who" style="left:32px;top:380px;width:296px;height:168px"><div class="lbl">How they earn</div><h3>Usage-based pricing</h3><p>Pay for the CPU, memory and traffic you use. Self-serve plans by card, now with <b style="color:var(--ink)">$1K to $10K monthly commitments</b>.</p></div>
+ <div class="card who" style="left:342px;top:380px;width:296px;height:168px"><div class="lbl">Not a gap to sell</div><h3>Spend controls exist</h3><p>Customers already get usage alerts and hard limits, which lowers bill-shock risk.</p></div>
+ <div class="card" style="left:32px;top:562px;width:606px;height:84px"><div class="lbl">Stripe today</div>
+  <div class="today"><span><b>Payments</b><i class="pill good">Verified</i></span><span><b>Billing</b><i class="pill watch">Assumed</i></span><span><b>Usage billing</b><i class="pill off">Unknown</i></span></div></div>
+
+ <div class="sec" style="left:656px;top:176px">Health score, checked monthly &middot; illustrative</div>
+ <div class="card" style="left:654px;top:198px;width:594px;height:448px">
+  <div class="scoreh"><div class="num">56<small> / 100</small></div><div><span class="pill watch" style="font-size:12px;padding:4px 12px">AMBER</span><div class="t" style="margin-top:6px">Higher is healthier. The color sets what I do next.</div></div></div>
+  <div class="verd">Usage is growing. Billing needs a closer look.</div>
+  <div class="sr"><i class="d" style="background:var(--dr)"></i>Invoices needing manual work <span class="lead">LEAD SIGNAL</span><span class="v">8%</span></div>
+  <div class="sr"><i class="d" style="background:var(--dg)"></i>Usage growth<span class="v">+25% QoQ</span></div>
+  <div class="sr"><i class="d" style="background:var(--da)"></i>Revenue under commitment<span class="v">20%</span></div>
+  <div class="sr"><i class="d" style="background:var(--dg)"></i>Card payments approved<span class="v">95%</span></div>
+  <div class="sr"><i class="d" style="background:var(--dr)"></i>Stripe products in use<span class="v">2</span></div>
+  <div class="sr"><i class="d" style="background:var(--dr)"></i>Relationship<span class="v">2 contacts, no sponsor</span></div>
+  <div class="sr"><i class="d" style="background:var(--da)"></i>Months to renewal<span class="v">9</span></div>
+  <div class="link">Live scorecard: <a href="https://alonhaliva.github.io/railway-stripe/">https://alonhaliva.github.io/railway-stripe</a></div>
+ </div>
+ <div class="ft"><span>Verified: <a href="https://railway.com">railway.com</a>, <a href="https://railway.com/pricing">pricing</a>, <a href="https://docs.railway.com/reference/usage-limits">usage limits</a> and <a href="https://railway.com/legal/terms">terms</a> (Stripe named as payment processor). Scores are illustrative.</span><span>Alon Haliva</span></div>
+</div>
+
+<!-- 2 -->
+<div class="s">
+ <div class="band">
+  <div class="top"><div class="lock"><img src="assets/apple-touch-icon.png">Railway <span class="x">&times;</span> <span class="st">stripe</span></div><div class="pg">Account plan &middot; 2 / 3</div></div>
+  <div class="eb">02 &middot; User goals/priorities &nbsp;&middot;&nbsp; 03 &middot; Product market fit</div>
+  <h1>Grow enterprise commitments without more manual billing.</h1>
+ </div>
+
+ <div class="sec" style="left:34px;top:176px">Their move upmarket: monthly commitments unlock features &middot; <a href="https://railway.com/pricing">pricing</a></div>
+ <div class="card tier" style="left:32px;top:198px;width:293px;height:82px;padding:14px 20px"><div class="amt">$1,000</div><div class="f">HIPAA BAAs</div></div>
+ <div class="card tier" style="left:337px;top:198px;width:293px;height:82px;padding:14px 20px"><div class="amt">$2,000</div><div class="f">SSO, RBAC, audit logs</div></div>
+ <div class="card tier" style="left:642px;top:198px;width:293px;height:82px;padding:14px 20px"><div class="amt">$5,000</div><div class="f">Enterprise support</div></div>
+ <div class="card tier" style="left:947px;top:198px;width:301px;height:82px;padding:14px 20px"><div class="amt">$10,000</div><div class="f">Dedicated VMs</div></div>
+
+ <div class="card goal" style="left:32px;top:294px;width:395px;height:112px;padding:16px 20px"><div class="lbl">Goal 1</div><h3>Win enterprise</h3><p>Bigger contracts: commitments, credits and usage on one bill.</p></div>
+ <div class="card goal" style="left:442px;top:294px;width:395px;height:112px;padding:16px 20px"><div class="lbl">Goal 2</div><h3>Keep pricing simple</h3><p>Pay for what you use, and keep the bill easy to read as deals grow.</p></div>
+ <div class="card goal" style="left:852px;top:294px;width:396px;height:112px;padding:16px 20px"><div class="lbl">Goal 3 &middot; my hypothesis</div><h3>Grow enterprise, not billing work</h3><p>More commitment deals without more manual invoicing for Finance.</p></div>
+
+ <div class="card" style="left:32px;top:420px;width:1216px;height:236px;padding:16px 22px">
+  <div class="prow th"><div>Stripe product</div><div>Fit for Railway</div><div>Status</div></div>
+  <div class="prow"><b>Payments</b><span>Railway names Stripe as its payment processor.</span><div><i class="pill good">Today &middot; verified</i></div></div>
+  <div class="prow"><b>Billing</b><span>Self-serve plans, minimum usage and included credits.</span><div><i class="pill watch">Today &middot; assumed</i></div></div>
+  <div class="prow hero"><b style="color:var(--s1d)">Metronome</b><span><b style="font-size:13.5px;color:var(--ink)">Commitments, credit drawdown, contract pricing and true-ups</b> on top of usage metering.</span><div><i class="pill live">Only if discovery shows a gap</i></div></div>
+  <div class="note"><i class="pill off">Not now</i>Spend alerts (they have them). Tax, Revenue Recognition and Sigma wait until the core is proven.</div>
+ </div>
+ <div class="ft"><span>Goals from <a href="https://railway.com/pricing">railway.com/pricing</a>. How Railway bills commitments today is unknown, and is the first thing to learn.</span><span>Alon Haliva</span></div>
+</div>
+
+<!-- 3 -->
+<div class="s">
+ <div class="band">
+  <div class="top"><div class="lock"><img src="assets/apple-touch-icon.png">Railway <span class="x">&times;</span> <span class="st">stripe</span></div><div class="pg">Account plan &middot; 3 / 3</div></div>
+  <div class="eb">04 &middot; 6 month action item</div>
+  <h1>Decide in 30 days. Prove it in 90.</h1>
+ </div>
+
+ <div class="card step" style="left:32px;top:176px;width:232px;height:206px;padding:18px"><div class="n">1</div><div class="w">Weeks 1 to 2</div><h3>Discover</h3><p>Meet Finance and Engineering. Learn what runs usage billing today. Baseline manual fixes. Spot a likely sponsor.</p></div>
+ <div class="card step gate" style="left:278px;top:176px;width:232px;height:206px;padding:18px"><div class="n">2</div><div class="w">Week 4 &middot; decision</div><h3>First value</h3><p>Billing readout for Finance: where the manual work is today. Decide together: gap or no gap.</p></div>
+ <div class="card step" style="left:524px;top:176px;width:232px;height:206px;padding:18px"><div class="n">3</div><div class="w">Months 2 to 3</div><h3>Pilot</h3><p>One commitment tier in Metronome, run in shadow for one billing cycle. No customer is invoiced twice.</p></div>
+ <div class="card step" style="left:770px;top:176px;width:232px;height:206px;padding:18px"><div class="n">4</div><div class="w">Month 4</div><h3>Review</h3><p>Finance decides on expansion against the baseline. Secure the executive sponsor.</p></div>
+ <div class="card step" style="left:1016px;top:176px;width:232px;height:206px;padding:18px"><div class="n">5</div><div class="w">Months 5 to 6</div><h3>Expand and EBR</h3><p>Only if the pilot passes: roll out tier by tier. Month 6 executive review: ROI and next goals.</p></div>
+
+ <div class="card kpi" style="left:32px;top:396px;width:724px;height:132px;border:2px solid var(--s1);background:linear-gradient(120deg,var(--s1soft),#fff 70%)"><div class="lbl">How we'll know it worked</div><h3>Share of invoices that need manual work</h3><p>From Railway's own data. Illustrative target: <b>25% fewer, e.g. 8% to 6%</b>. Expand only if invoice totals <b>reconcile 100%</b> and billing tickets don't rise.</p></div>
+ <div class="card kpi" style="left:770px;top:396px;width:478px;height:132px"><div class="lbl">If there is no gap</div><h3>I say so, and move on</h3><p>The plan shifts to payment health on the self-serve base. <b>Not selling a product is also a result.</b></p></div>
+
+ <div class="sec" style="left:34px;top:544px">Who I'd work with</div>
+ <div class="card" style="left:32px;top:564px;width:800px;height:88px;padding:14px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+  <div class="per"><i class="pill live">Owns the problem</i><b>Head of Finance or RevOps</b></div>
+  <div class="per"><i class="pill live">Owns metering</i><b>Billing or Platform eng lead</b></div>
+  <div class="per"><i class="pill live">Sells the commitments</i><b>Head of Sales</b></div>
+ </div>
+ <div class="sec" style="left:848px;top:544px">What I need from my manager</div>
+ <div class="card kpi" style="left:846px;top:564px;width:402px;height:88px;padding:14px 20px;background:#0B0B0B;border-color:#0B0B0B"><p style="color:#fff;font-size:13.5px;line-height:1.45">An intro to the <b style="color:#C9C5FF">Metronome solutions team</b> for scoping, and help reaching an <b style="color:#C9C5FF">executive sponsor</b>.</p></div>
+ <div class="ft"><span>Assumptions: Railway bills plans on Stripe Billing; how it bills commitments is unknown. Targets are illustrative.</span><span>Alon Haliva</span></div>
+</div>
+</body></html>
