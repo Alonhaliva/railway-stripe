@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railway Health Scorecard</title>
+<style>
+:root{--plane:#F7F7F5;--surface:#fff;--ink:#0B0B0B;--ink2:#52514E;--muted:#898781;--ring:rgba(11,11,11,.10);--grid:#E7E6E0;
+--s1:#635BFF;--s1d:#4B44D6;--s1soft:#EFEEFF;--red:#D1493A;--amber:#D99A2B;--green:#2E9E6A;--accent:#635BFF;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--plane);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:960px;margin:0 auto;padding:24px 20px 40px}
+.ctx{background:linear-gradient(118deg,#3F38C9 0%,#635BFF 55%,#8B6CFF 100%);color:#fff;border-radius:18px 18px 0 0;padding:16px 30px 0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.ctx img{width:28px;height:28px;border-radius:8px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.ctx b{color:#fff;text-transform:none;letter-spacing:-.02em;font-size:15px;font-weight:800}
+.ctx .il{margin-left:auto;background:rgba(255,255,255,.16);padding:4px 11px;border-radius:99px;font-size:10.5px}
+header{background:linear-gradient(118deg,#3F38C9 0%,#635BFF 55%,#8B6CFF 100%);color:#fff;border-radius:0 0 18px 18px;padding:12px 30px 24px;box-shadow:0 12px 30px rgba(40,36,120,.20)}
+h1{font-weight:750;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.sub{font-size:14.5px;color:#DCD9FF;margin-top:6px}
+.intro{margin-top:18px;background:#fff;border:1px solid var(--ring);border-radius:16px;padding:6px 20px;box-shadow:0 1px 3px rgba(11,11,11,.04)}
+.intro div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:10px 0;border-top:1px solid var(--grid);font-size:14px;color:var(--ink2);line-height:1.45}
+.intro div:first-child{border-top:0}.intro b{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--s1);padding-top:2px}.intro a{color:var(--s1);font-weight:700}
+@media(max-width:720px){.intro div{grid-template-columns:1fr;gap:2px}}
+.presets{display:flex;flex-wrap:wrap;gap:8px;padding:22px 0 0}
+.presets button{font:inherit;font-size:13px;font-weight:650;padding:8px 16px;border-radius:99px;border:1px solid var(--ring);background:#fff;color:var(--ink2);cursor:pointer}
+.presets button:hover{border-color:var(--s1)}
+.presets button.on{background:var(--s1);color:#fff;border-color:var(--s1)}
+.answer{margin:14px 0 0;background:#fff;border:1px solid var(--ring);border-left:6px solid var(--amber);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:6px 28px;align-items:center;box-shadow:0 1px 3px rgba(11,11,11,.04)}
+.sc{text-align:center}
+.score{font-size:60px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.score small{font-size:17px;color:var(--muted);font-weight:500;letter-spacing:0}
+.badge{display:inline-block;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:3px 12px;border-radius:99px;margin-top:8px}
+.lbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:6px}
+.read{font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.next{font-size:14.5px;color:var(--ink2);margin-top:8px}.next b{color:var(--s1d)}
+.scale{font-size:12px;color:var(--muted);margin:12px 4px 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.scale span{display:inline-flex;align-items:center;gap:6px}.scale i{width:9px;height:9px;border-radius:50%}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:20px 0 4px}
+.q{background:#fff;border:1px solid var(--ring);border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(11,11,11,.04)}
+.qh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.qh b{font-size:15.5px;font-weight:700;line-height:1.3}
+.st{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.sg{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--grid);font-size:13.5px}
+.sg i{width:9px;height:9px;border-radius:50%;flex:none}
+.sg .v{margin-left:auto;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{margin:14px 0 0;background:#fff;border:1px solid var(--ring);border-radius:16px;padding:0 22px;box-shadow:0 1px 3px rgba(11,11,11,.04);transition:border-color .12s,box-shadow .12s}
+details:hover{border-color:var(--s1);box-shadow:0 4px 14px rgba(40,36,120,.10)}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:18px 0;font-weight:700;font-size:17px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary .ic{width:34px;height:34px;border-radius:10px;background:var(--s1soft);color:var(--s1d);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+summary .tx small{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:1px}
+summary .cv{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--s1)}
+summary .cv i{width:30px;height:30px;border-radius:50%;background:var(--s1);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+summary .cv i::before{content:"";width:8px;height:8px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(45deg);margin-top:-4px}
+details[open] summary .cv i{transform:rotate(180deg)}
+details[open] summary .cv b::before{content:"Close"}details:not([open]) summary .cv b::before{content:"Open"}
+.sl{padding:10px 0;border-bottom:1px solid var(--grid)}.sl:last-child{border-bottom:0}
+.sl .h{display:flex;font-size:13.5px}.sl .h b{font-weight:600}.sl .h .v{margin-left:auto;font-weight:700}
+.sl .why{font-size:12.5px;color:var(--muted);margin:1px 0 4px}
+input[type=range]{width:100%;accent-color:var(--s1)}
+.tog{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+.tog button{font:inherit;font-size:12.5px;padding:3px 12px;border-radius:99px;border:1px solid var(--ring);background:#fff;cursor:pointer;color:var(--ink2)}
+.tog button.on{background:var(--s1);color:#fff;border-color:var(--s1)}
+.how{font-size:13.5px;color:var(--ink2);padding:10px 0 2px}.how p{margin-bottom:8px}.how b{color:var(--ink)}
+.foot{padding:18px 4px 0;color:var(--muted);font-size:12px;line-height:1.5}
+.foot a{color:inherit}
+@media(max-width:720px){.page{padding:14px 12px 30px}.ctx,header{padding-left:20px;padding-right:20px}.ctx .il{display:none}.qs{grid-template-columns:1fr}.answer{grid-template-columns:1fr}.sc{text-align:left}}
+</style></head><body>
+<div class="page">
+<div class="ctx"><img src="assets/apple-touch-icon.png">Railway &times; <b>stripe</b> &middot; account plan<span class="il">Illustrative values</span></div>
+<header>
+ <h1>Is Railway a healthy account?</h1>
+ <p class="sub">One health score from seven signals, checked every month. Pick a scenario to see how the answer changes. All values are illustrative, not Railway data.</p>
+</header>
+<div class="intro">
+ <div><b>The customer</b><span>Railway is a developer cloud platform. Customers pay a plan plus usage-based pricing, and enterprise accounts can commit $1K to $10K a month.</span></div>
+ <div><b>On Stripe today</b><span>Payments (Railway's terms name Stripe as its payment processor). Billing for plans is assumed. What runs usage billing is unknown.</span></div>
+ <div><b>The plan</b><span>Decide in 30 days whether manual invoice work is the bottleneck. If it is, pilot Metronome in months 2 to 3 and review by month 6. <a href="Railway_Account_Plan.pdf">Read the 3-slide plan (PDF)</a></span></div>
+</div>
+<div class="presets" id="presets">
+ <button data-p="today" class="on">Railway today</button>
+ <button data-p="strain">Commitments outgrow billing</button>
+ <button data-p="expand">Pilot passed</button>
+</div>
+<div class="answer" id="answer">
+ <div class="sc"><div class="score" id="score">0<small> / 100</small></div><span class="badge" id="badge">AMBER</span><div class="lbl">Health score</div></div>
+ <div><div class="read" id="read"></div><div class="next" id="next"></div></div>
+</div>
+<div class="scale"><span>Higher is healthier.</span><span><i style="background:var(--green)"></i>66+ Green: expand (needs healthy billing and a sponsor)</span><span><i style="background:var(--amber)"></i>41 to 65 Amber: watch and fix</span><span><i style="background:var(--red)"></i>40 or less Red: act this week</span></div>
+<div class="qs" id="qs"></div>
+<details><summary><span class="ic">&#9881;</span><span class="tx">Try it yourself<small>Move the seven signals and watch the score change</small></span><span class="cv"><b></b><i></i></span></summary><div id="sl"></div></details>
+<details><summary><span class="ic">?</span><span class="tx">How the score works<small>Weights, colors and the expansion guard</small></span><span class="cv"><b></b><i></i></span></summary><div class="how">
+ <p>Each signal can take points off a perfect 100. The weights show how much each one can cost: <b>invoices needing manual work 25</b>, usage growth 20, relationship 15, and 10 each for revenue under commitment, card payments approved, Stripe products in use and months to renewal.</p>
+ <p><b>Why billing load leads:</b> Railway is moving upmarket with monthly commitments from $1,000 to $10,000. Every commitment deal adds credits and terms to a usage bill, and manual fixes show up before churn or a bad close does.</p>
+ <p><b>Expansion guard:</b> a score of 66+ only turns Green if invoices needing manual work are not at risk and there is an executive sponsor. Otherwise it stays Amber, and the advice is to hold expansion.</p>
+ <p>The manual-work figure would come from Railway's own data, agreed with Finance in the first month.</p>
+</div></details>
+<div class="foot">Sources for the business model: <a href="https://railway.com/pricing">railway.com/pricing</a> (usage pricing and commitment tiers) and <a href="https://railway.com/legal/terms">Railway's terms</a>, which name Stripe as its payment processor. Scenario values are illustrative.</div>
+</div>
+<script>
+var S=[
+ {id:'ops',g:0,name:'Invoices needing manual work',unit:'%',min:0,max:20,step:1,w:25,why:'Lead signal. Grows with every commitment deal.',risk:function(v){return cl((v-2)/10)}},
+ {id:'auth',g:0,name:'Card payments approved',unit:'%',min:85,max:99.5,step:0.5,w:10,why:'The self-serve base still pays by card.',risk:function(v){return cl((97-v)/7)}},
+ {id:'growth',g:1,name:'Usage growth',unit:'% QoQ',min:-20,max:60,step:1,w:20,why:'Is more of Railway\'s business running through Stripe?',risk:function(v){return cl((20-v)/40)}},
+ {id:'commit',g:1,name:'Revenue under commitment',unit:'%',min:0,max:80,step:5,w:10,why:'Is the move upmarket landing?',risk:function(v){return cl((40-v)/35)}},
+ {id:'prods',g:1,name:'Stripe products in use',unit:'',min:1,max:8,step:1,w:10,why:'Depth makes the account stickier.',risk:function(v){return cl((4-v)/3)}},
+ {id:'rel',g:2,name:'Contacts',unit:'',min:1,max:6,step:1,w:15,why:'One team is a single point of failure.',risk:function(v){return cl((3-v)/4)+(SP?0:0.5)}},
+ {id:'ren',g:2,name:'Months to renewal',unit:'',min:1,max:24,step:1,w:10,why:'Risk counts more as renewal gets close.',risk:function(v){return v<=3?1:v<=6?0.6:v<=12?0.3:0.1}}
+];
+var G=['Is the bill getting harder?','Is the business growing on Stripe?','Is the relationship strong?'];
+var P={today:{ops:8,growth:25,commit:20,auth:95,prods:2,rel:2,ren:9,sp:false,
+  read:'Usage is growing. Billing needs a closer look.',next:'<b>Next step:</b> week-4 billing readout with Finance to confirm if there is a gap.'},
+ strain:{ops:14,growth:15,commit:25,auth:94,prods:2,rel:1,ren:4,sp:false,
+  read:'Commitments are outgrowing billing, and the relationship is thin.',next:'<b>Next step:</b> this week, meet Finance, find an executive sponsor and scope a Metronome pilot.'},
+ expand:{ops:6,growth:35,commit:45,auth:97.5,prods:3,rel:4,ren:10,sp:true,
+  read:'Pilot passed: invoices reconcile and manual work is down from 8% to 6%.',next:'<b>Next step:</b> Finance decides whether to expand tier by tier, and I book the month-6 executive review.'}};
+var V={},SP=false,CUR='today';
+function cl(x){return Math.max(0,Math.min(1,x))}
+function col(r){return r>=0.6?'var(--red)':r>=0.3?'var(--amber)':'var(--green)'}
+function word(r){return r>=0.6?'At risk':r>=0.3?'Watch':'Healthy'}
+function fmt(s,v){
+ if(s.id==='rel')return v+(SP?', sponsor':', no sponsor');
+ if(s.id==='ren')return v+' months';
+ return (s.id==='growth'&&v>0?'+':'')+v+(s.unit.charAt(0)==='%'?'%':'')+(s.unit==='% QoQ'?' QoQ':'');
+}
+function build(){var h='';S.forEach(function(s){h+='<div class="sl"><div class="h"><b>'+s.name+'</b><span class="v" id="sv-'+s.id+'"></span></div><div class="why">'+s.why+'</div><input type="range" id="r-'+s.id+'" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'">'+(s.id==='rel'?'<div class="tog">Executive sponsor: <button id="sp-y">Yes</button><button id="sp-n">No</button></div>':'')+'</div>'});
+ document.getElementById('sl').innerHTML=h;
+ S.forEach(function(s){document.getElementById('r-'+s.id).addEventListener('input',function(e){V[s.id]=+e.target.value;custom()})});
+ document.getElementById('sp-y').onclick=function(){SP=true;custom()};document.getElementById('sp-n').onclick=function(){SP=false;custom()};
+}
+function custom(){CUR=null;[].forEach.call(document.querySelectorAll('#presets button'),function(b){b.classList.remove('on')});calc()}
+function load(k){var p=P[k];CUR=k;S.forEach(function(s){V[s.id]=p[s.id];document.getElementById('r-'+s.id).value=p[s.id]});SP=p.sp;calc()}
+function calc(){var tot=0,rows=[],gl=[0,0,0],gw=[0,0,0];
+ S.forEach(function(s){var r=cl(s.risk(V[s.id])),pts=r*s.w;tot+=pts;gl[s.g]+=pts;gw[s.g]+=s.w;rows.push({s:s,r:r,pts:pts});document.getElementById('sv-'+s.id).textContent=fmt(s,V[s.id])});
+ document.getElementById('sp-y').className=SP?'on':'';document.getElementById('sp-n').className=SP?'':'on';
+ var hs=100-Math.round(tot),c=hs<=40?['RED','var(--red)']:hs<=65?['AMBER','var(--amber)']:['GREEN','var(--green)'];
+ var opsR=rows[0].r,hold=null;
+ if(c[0]==='GREEN'&&(opsR>=0.6||!SP)){c=['AMBER','var(--amber)'];hold=opsR>=0.6?'billing is at risk':'there is no executive sponsor'}
+ document.getElementById('score').innerHTML=hs+'<small> / 100</small>';
+ var b=document.getElementById('badge');b.textContent=c[0];b.style.background=c[1];
+ document.getElementById('answer').style.borderLeftColor=c[1];
+ if(hold){document.getElementById('read').textContent='The score looks healthy, but '+hold+'.';document.getElementById('next').innerHTML='<b>Hold expansion:</b> fix that first. Green needs healthy billing and an executive sponsor.'}
+ else if(CUR){document.getElementById('read').textContent=P[CUR].read;document.getElementById('next').innerHTML=P[CUR].next}
+ else{var top=rows.slice().sort(function(a,b){return b.pts-a.pts})[0];
+  document.getElementById('read').textContent={RED:'At risk. Act this week.',AMBER:'Healthy enough, with one thing to fix.',GREEN:'Healthy. Time to expand.'}[c[0]];
+  document.getElementById('next').innerHTML=c[0]==='GREEN'?'<b>Next step:</b> take an expansion proposal to Finance, one step at a time.':top.pts>1?'<b>Biggest drag:</b> '+top.s.name.toLowerCase()+'.':'<b>Next step:</b> bring the next Stripe product.'}
+ var q='';G.forEach(function(t,i){var r=gl[i]/gw[i];q+='<div class="q"><div class="qh"><b>'+t+'</b><span class="st" style="color:'+col(r)+'">'+word(r)+'</span></div>'+
+  rows.filter(function(x){return x.s.g===i}).map(function(x){return '<div class="sg"><i style="background:'+col(x.r)+'"></i>'+x.s.name+'<span class="v">'+fmt(x.s,V[x.s.id])+'</span></div>'}).join('')+'</div>'});
+ document.getElementById('qs').innerHTML=q;
+}
+build();
+[].forEach.call(document.querySelectorAll('#presets button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#presets button'),function(x){x.classList.remove('on')});b.classList.add('on');load(b.dataset.p)}});
+load('today');
+</script></body></html>
